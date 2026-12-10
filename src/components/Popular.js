@@ -40,13 +40,13 @@ const Popular = (props) => {
     ],
   };
 
-  const [trending, setTrending] = useState([]);
+  const [popular, setPopular] = useState([]);
 
   useEffect(() => {
     async function fetchData() {
       try {
         const animeData = await fetchAnime(40, 'POPULARITY_DESC');
-        setTrending(animeData);
+        setPopular(animeData);
       } catch (error) {
         alert(error);
       }
@@ -59,7 +59,7 @@ const Popular = (props) => {
     <>
       <Header>Most Popular</Header>
       <Container {...settings}>
-          {trending.map(anime => (
+          {popular.map(anime => (
             <Content>
               <ShowContainer>
                 <Cover src={ anime.coverImage.large } alt={anime.title.romaji} />

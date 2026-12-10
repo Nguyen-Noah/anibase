@@ -62,12 +62,10 @@ const Trending = (props) => {
       <Container {...settings}>
           {trending.map(anime => (
             <Content>
-              <ShowContainer>
-                <Link to={'/detail/' + anime.id}>
-                  <Cover src={ anime.coverImage.large } alt={anime.title.romaji} />
-                </Link>
-                <Title dangerouslySetInnerHTML={{ __html: anime.title.english }} />
-              </ShowContainer>
+              <Link to={'/detail/' + anime.id}>
+                <Cover src={ anime.coverImage.large } alt={anime.title.romaji} />
+              </Link>
+              <Title dangerouslySetInnerHTML={{ __html: anime.title.english }} />
             </Content>
           ))}
       </Container>
@@ -92,9 +90,8 @@ const Header = styled.div`
 `;
 
 const Content = styled.div`
-`;
+  width: 100%;
 
-const ShowContainer = styled.div`
   @media (max-width: 768px) {
     height: 258px;
   }
